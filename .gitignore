@@ -4,16 +4,6 @@
 __pycache__/
 .DS_Store
 
-#Ignore documentation
-docs/
-
 #Ignore log files
 results/run.log
 
-#Ignore examples
-examples/
-
-#FOR NOW Ignore and THEN remove the following files
-benchmarks/generate.py
-benchmarks/__init__.py
-experiments/analyze.py
