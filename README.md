@@ -53,12 +53,12 @@ one table, `--refine` to run the refinement loop.
 
 The 15 benchmark programs are the ones that I used for my experiments.
 index.csv is a documentation of the programs.
-If you want to add new programs, put them in `benchmarks/` and run:
+If you want to add new programs, put them in `benchmarks/`, add them in the `benchmarks/index.csv` list  and run:
 
 ```sh
 python -m experiments.run_all
 ```
-This will check the difference between the new programs and the old ones, and run the new ones. It will also update `index.csv` with the new programs.
+This will check the difference between the new programs and the old ones, and run the new ones.
 
 **3. Run the whole experiment** (every heuristic x strategy x seed on all 15 programs):
 
