@@ -1,0 +1,78 @@
+{
+  "key": {
+    "model": "qwen2.5-coder:7b-instruct-q4_K_M",
+    "messages": [
+      {
+        "role": "system",
+        "content": "I'm working on simplifying ground, propositional Answer Set Programs\n(clingo syntax) and could use your help.\n\nQuick background on how we abstract a program. We pick a set A of atoms\nand leave them out:\n  - rules whose head is in A are dropped,\n  - constraints that mention any atom of A are dropped,\n  - in every other rule we just strip the A atoms from the body, and the head\n    turns into a free choice {head}.\nThe catch is that the smaller program can end up with answer sets the original\nnever had. We call those \"spurious\" answer sets. What I'm after is an abstraction that\ndrops as many atoms as possible while adding few or, ideally, no spurious answer sets.\n\nCould you rank all the atoms for me? Put first the ones I can leave out with the\nleast loss of precision, and last the ones the program really depends on."
+      },
+      {
+        "role": "user",
+        "content": "Here's the program:\ng1 :- not ng1.\nng1 :- not g1.\na1 :- g1.\na1 :- b1.\nb1 :- a1.\ng2 :- not ng2.\nng2 :- not g2.\na2 :- g2.\na2 :- b2.\nb2 :- a2.\ng3 :- not ng3.\nng3 :- not g3.\na3 :- g3.\na3 :- b3.\nb3 :- a3.\ng4 :- not ng4.\nng4 :- not g4.\na4 :- g4.\na4 :- b4.\nb4 :- a4.\ng5 :- not ng5.\nng5 :- not g5.\na5 :- g5.\na5 :- b5.\nb5 :- a5.\ng6 :- not ng6.\nng6 :- not g6.\na6 :- g6.\na6 :- b6.\nb6 :- a6.\ng7 :- not ng7.\nng7 :- not g7.\na7 :- g7.\na7 :- b7.\nb7 :- a7.\ng8 :- not ng8.\nng8 :- not g8.\na8 :- g8.\na8 :- b8.\nb8 :- a8.\ng9 :- not ng9.\nng9 :- not g9.\na9 :- g9.\na9 :- b9.\nb9 :- a9.\ng10 :- not ng10.\nng10 :- not g10.\na10 :- g10.\na10 :- b10.\nb10 :- a10.\n :- a1, a2.\n :- a2, a3.\n :- a3, a4.\n :- a4, a5.\n :- a5, a6.\n :- a6, a7.\n :- a7, a8.\n :- a8, a9.\n :- a10, a9.\n\nIt has 40 atoms: a1, a10, a2, a3, a4, a5, a6, a7, a8, a9, b1, b10, b2, b3, b4, b5, b6, b7, b8, b9, g1, g10, g2, g3, g4, g5, g6, g7, g8, g9, ng1, ng10, ng2, ng3, ng4, ng5, ng6, ng7, ng8, ng9\n\nPlease reply with JSON {\"ranking\": [...]} that lists every atom exactly once, starting with the one that's safest to leave out."
+      }
+    ],
+    "schema": {
+      "type": "object",
+      "properties": {
+        "ranking": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "ranking"
+      ]
+    },
+    "temperature": 0.7,
+    "seed": 2
+  },
+  "data": {
+    "ranking": [
+      "g1",
+      "ng1",
+      "a1",
+      "b1",
+      "g2",
+      "ng2",
+      "a2",
+      "b2",
+      "g3",
+      "ng3",
+      "a3",
+      "b3",
+      "g4",
+      "ng4",
+      "a4",
+      "b4",
+      "g5",
+      "ng5",
+      "a5",
+      "b5",
+      "g6",
+      "ng6",
+      "a6",
+      "b6",
+      "g7",
+      "ng7",
+      "a7",
+      "b7",
+      "g8",
+      "ng8",
+      "a8",
+      "b8",
+      "g9",
+      "ng9",
+      "a9",
+      "b9",
+      "a10",
+      "b10"
+    ]
+  },
+  "stats": {
+    "prompt_tokens": 760,
+    "completion_tokens": 158,
+    "total_s": 6.922280833
+  }
+}

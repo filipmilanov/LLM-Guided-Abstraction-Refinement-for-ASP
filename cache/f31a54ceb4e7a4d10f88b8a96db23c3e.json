@@ -1,0 +1,50 @@
+{
+  "key": {
+    "model": "qwen2.5-coder:7b-instruct-q4_K_M",
+    "messages": [
+      {
+        "role": "system",
+        "content": "I'm refining an abstraction of a ground Answer Set Program (clingo syntax)\nand could use your help.\n\nQuick background on how we abstract a program. We pick a set A of atoms\nand leave them out:\n  - rules whose head is in A are dropped,\n  - constraints that mention any atom of A are dropped,\n  - in every other rule we just strip the A atoms from the body, and the head\n    turns into a free choice {head}.\nThe catch is that the smaller program can end up with answer sets the original\nnever had. We call those \"spurious\" answer sets.\nBelow I list the spurious answer sets I'm currently getting, written over the atoms\nthat are still in the program. To get rid of them, I want to put some of the\nomitted atoms back.\n\nWhich omitted atoms should I restore? List the most important one first, and keep\nthe list as short as you can. Please only pick atoms that are actually in the\nomitted set."
+      },
+      {
+        "role": "user",
+        "content": "Here's the original program:\non1 :- not off1.\noff1 :- not on1.\non2 :- not off2.\noff2 :- not on2.\non3 :- not off3.\noff3 :- not on3.\non4 :- not off4.\noff4 :- not on4.\non5 :- not off5.\noff5 :- not on5.\non6 :- not off6.\noff6 :- not on6.\non7 :- not off7.\noff7 :- not on7.\non8 :- not off8.\noff8 :- not on8.\non9 :- not off9.\noff9 :- not on9.\non10 :- not off10.\noff10 :- not on10.\non11 :- not off11.\noff11 :- not on11.\non12 :- not off12.\noff12 :- not on12.\non13 :- not off13.\noff13 :- not on13.\non14 :- not off14.\noff14 :- not on14.\nn1.\nn2 :- n1, on1.\nn3 :- n2, on2.\nn4 :- n3, on3.\nn5 :- n4, on4.\nn6 :- n5, on5.\nn7 :- n6, on6.\nn8 :- n7, on7.\nn9 :- n8, on8.\nn10 :- n9, on9.\nn11 :- n10, on10.\nn3 :- n1, on11.\nn5 :- n3, on12.\nn7 :- n5, on13.\nn9 :- n7, on14.\n :- not n11.\n\nI left out these atoms (A): n9, off11, off14, off6, on8\n\nThe abstraction has 3471 spurious answer set(s):\n  {n1, n10, n11, n2, n3, n4, n5, n6, n7, n8, off12, off13, off2, off8, on1, on10, on11, on3, on4, on5, on6, on7, on9}\n  {n1, n10, n11, n2, n3, n4, n5, n6, n7, n8, off12, off13, off8, on1, on10, on11, on2, on3, on4, on5, on6, on7, on9}\n  {n1, n10, n11, n2, n3, n4, n5, n6, n7, n8, off12, off13, off8, on1, on10, on2, on3, on4, on5, on6, on7, on9}\n  ... and 3468 more\n\nPlease reply with JSON {\"restore\": [...]} listing the omitted atoms you'd put back."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"restore\": [\"n11\"]}"
+      },
+      {
+        "role": "user",
+        "content": "Invalid: not omitted atoms: n11. Choose only from the omitted atoms. Answer again."
+      }
+    ],
+    "schema": {
+      "type": "object",
+      "properties": {
+        "restore": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "restore"
+      ]
+    },
+    "temperature": 0.7,
+    "seed": 2
+  },
+  "data": {
+    "restore": [
+      "off8",
+      "on6"
+    ]
+  },
+  "stats": {
+    "prompt_tokens": 918,
+    "completion_tokens": 12,
+    "total_s": 0.497334792
+  }
+}

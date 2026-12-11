@@ -1,0 +1,57 @@
+{
+  "key": {
+    "model": "qwen2.5-coder:7b-instruct-q4_K_M",
+    "messages": [
+      {
+        "role": "system",
+        "content": "I'm refining an abstraction of a ground Answer Set Program (clingo syntax)\nand could use your help.\n\nQuick background on how we abstract a program. We pick a set A of atoms\nand leave them out:\n  - rules whose head is in A are dropped,\n  - constraints that mention any atom of A are dropped,\n  - in every other rule we just strip the A atoms from the body, and the head\n    turns into a free choice {head}.\nThe catch is that the smaller program can end up with answer sets the original\nnever had. We call those \"spurious\" answer sets.\nBelow I list the spurious answer sets I'm currently getting, written over the atoms\nthat are still in the program. To get rid of them, I want to put some of the\nomitted atoms back.\n\nWhich omitted atoms should I restore? List the most important one first, and keep\nthe list as short as you can. Please only pick atoms that are actually in the\nomitted set."
+      },
+      {
+        "role": "user",
+        "content": "Here's the original program:\np :- not q.\nq :- not p.\na :- p.\nb :- q.\n :- b.\n\nI left out these atoms (A): b\n\nThe abstraction has 1 spurious answer set(s):\n  {q}\n\nPlease reply with JSON {\"restore\": [...]} listing the omitted atoms you'd put back."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"restore\": [\"b\"]}"
+      },
+      {
+        "role": "user",
+        "content": "Here's the original program:\np :- not q.\nq :- not p.\na :- b.\nb :- a.\na :- p.\n\nI left out these atoms (A): p\n\nThe abstraction has 2 spurious answer set(s):\n  {}\n  {a, b, q}\n\nPlease reply with JSON {\"restore\": [...]} listing the omitted atoms you'd put back."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"restore\": [\"p\"]}"
+      },
+      {
+        "role": "user",
+        "content": "Here's the original program:\na1 :- not b1.\nb1 :- not a1.\na2 :- not b2.\nb2 :- not a2.\na3 :- not b3.\nb3 :- not a3.\na4 :- not b4.\nb4 :- not a4.\na5 :- not b5.\nb5 :- not a5.\na6 :- not b6.\nb6 :- not a6.\na7 :- not b7.\nb7 :- not a7.\na8 :- not b8.\nb8 :- not a8.\nbad1 :- a1, not bad1.\nbad2 :- a2, not bad2.\nbad3 :- a3, not bad3.\nbad4 :- a4, not bad4.\nc1 :- b1, b2.\nc2 :- b2, b3.\nc3 :- b3, b4.\nc4 :- b4, b5.\nc5 :- b5, b6.\nc6 :- b6, b7.\nc7 :- b7, b8.\n\nI left out these atoms (A): b1, b5, b7, b8, bad3, c1\n\nThe abstraction has 304 spurious answer set(s):\n  {a3, a5, a6, a7, a8, b2, b4}\n  {a3, a5, a6, a7, a8, b2, b4, c4}\n  {a3, a5, a6, a7, a8, b2, b4, c4, c7}\n  ... and 301 more\n\nPlease reply with JSON {\"restore\": [...]} listing the omitted atoms you'd put back."
+      }
+    ],
+    "schema": {
+      "type": "object",
+      "properties": {
+        "restore": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "restore"
+      ]
+    },
+    "temperature": 0.7,
+    "seed": 1
+  },
+  "data": {
+    "restore": [
+      "b7"
+    ]
+  },
+  "stats": {
+    "prompt_tokens": 765,
+    "completion_tokens": 8,
+    "total_s": 0.7216595
+  }
+}

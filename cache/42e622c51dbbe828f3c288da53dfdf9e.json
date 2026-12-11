@@ -1,0 +1,57 @@
+{
+  "key": {
+    "model": "qwen2.5-coder:7b-instruct-q4_K_M",
+    "messages": [
+      {
+        "role": "system",
+        "content": "I'm working on simplifying ground, propositional Answer Set Programs\n(clingo syntax) and could use your help.\n\nQuick background on how we abstract a program. We pick a set A of atoms\nand leave them out:\n  - rules whose head is in A are dropped,\n  - constraints that mention any atom of A are dropped,\n  - in every other rule we just strip the A atoms from the body, and the head\n    turns into a free choice {head}.\nThe catch is that the smaller program can end up with answer sets the original\nnever had. We call those \"spurious\" answer sets. What I'm after is an abstraction that\ndrops as many atoms as possible while adding few or, ideally, no spurious answer sets.\n\nCould you rank all the atoms for me? Put first the ones I can leave out with the\nleast loss of precision, and last the ones the program really depends on."
+      },
+      {
+        "role": "user",
+        "content": "Here's the program:\non1 :- not off1.\noff1 :- not on1.\non2 :- not off2.\noff2 :- not on2.\non3 :- not off3.\noff3 :- not on3.\non4 :- not off4.\noff4 :- not on4.\non5 :- not off5.\noff5 :- not on5.\non6 :- not off6.\noff6 :- not on6.\nn1.\nn2 :- n1, on1.\nn3 :- n2, on2.\nn4 :- n3, on3.\nn5 :- n4, on4.\nn3 :- n1, on5.\nn5 :- n3, on6.\n :- not n5.\n\nIt has 17 atoms: n1, n2, n3, n4, n5, off1, off2, off3, off4, off5, off6, on1, on2, on3, on4, on5, on6\n\nPlease reply with JSON {\"ranking\": [...]} that lists every atom exactly once, starting with the one that's safest to leave out."
+      }
+    ],
+    "schema": {
+      "type": "object",
+      "properties": {
+        "ranking": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "ranking"
+      ]
+    },
+    "temperature": 0.7,
+    "seed": 0
+  },
+  "data": {
+    "ranking": [
+      "off1",
+      "off2",
+      "off3",
+      "off4",
+      "off5",
+      "off6",
+      "on1",
+      "on2",
+      "on3",
+      "on4",
+      "on5",
+      "on6",
+      "n1",
+      "n2",
+      "n3",
+      "n4",
+      "n5"
+    ]
+  },
+  "stats": {
+    "prompt_tokens": 439,
+    "completion_tokens": 95,
+    "total_s": 4.1193315
+  }
+}

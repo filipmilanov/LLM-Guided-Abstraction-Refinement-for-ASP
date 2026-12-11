@@ -1,0 +1,16 @@
+file,class,size,difficulty,atoms,rules
+coloring-05.lp,coloring,5,small,15,30
+coloring-07.lp,coloring,7,medium,21,42
+coloring-10.lp,coloring,10,large,30,60
+reachability-06.lp,reachability,6,small,17,20
+reachability-10.lp,reachability,10,medium,28,32
+reachability-14.lp,reachability,14,large,39,44
+scheduling-04.lp,scheduling,4,small,16,28
+scheduling-06.lp,scheduling,6,medium,24,42
+scheduling-10.lp,scheduling,10,large,40,70
+support-03.lp,support,3,small,12,17
+support-06.lp,support,6,medium,24,35
+support-10.lp,support,10,large,40,59
+trap-04.lp,trap,4,small,13,13
+trap-08.lp,trap,8,medium,27,27
+trap-12.lp,trap,12,large,41,41

@@ -1,0 +1,53 @@
+{
+  "key": {
+    "model": "qwen2.5-coder:7b-instruct-q4_K_M",
+    "messages": [
+      {
+        "role": "system",
+        "content": "I'm working on simplifying ground, propositional Answer Set Programs\n(clingo syntax) and could use your help.\n\nQuick background on how we abstract a program. We pick a set A of atoms\nand leave them out:\n  - rules whose head is in A are dropped,\n  - constraints that mention any atom of A are dropped,\n  - in every other rule we just strip the A atoms from the body, and the head\n    turns into a free choice {head}.\nThe catch is that the smaller program can end up with answer sets the original\nnever had. We call those \"spurious\" answer sets. What I'm after is an abstraction that\ndrops as many atoms as possible while adding few or, ideally, no spurious answer sets.\n\nCould you rank all the atoms for me? Put first the ones I can leave out with the\nleast loss of precision, and last the ones the program really depends on."
+      },
+      {
+        "role": "user",
+        "content": "Here's the program:\na1 :- not b1.\nb1 :- not a1.\na2 :- not b2.\nb2 :- not a2.\na3 :- not b3.\nb3 :- not a3.\na4 :- not b4.\nb4 :- not a4.\nbad1 :- a1, not bad1.\nbad2 :- a2, not bad2.\nc1 :- b1, b2.\nc2 :- b2, b3.\nc3 :- b3, b4.\n\nIt has 13 atoms: a1, a2, a3, a4, b1, b2, b3, b4, bad1, bad2, c1, c2, c3\n\nPlease reply with JSON {\"ranking\": [...]} that lists every atom exactly once, starting with the one that's safest to leave out."
+      }
+    ],
+    "schema": {
+      "type": "object",
+      "properties": {
+        "ranking": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "ranking"
+      ]
+    },
+    "temperature": 0.7,
+    "seed": 0
+  },
+  "data": {
+    "ranking": [
+      "c3",
+      "bad2",
+      "b4",
+      "a4",
+      "c2",
+      "bad1",
+      "b3",
+      "a3",
+      "c1",
+      "b2",
+      "a2",
+      "b1",
+      "a1"
+    ]
+  },
+  "stats": {
+    "prompt_tokens": 384,
+    "completion_tokens": 56,
+    "total_s": 2.717443917
+  }
+}

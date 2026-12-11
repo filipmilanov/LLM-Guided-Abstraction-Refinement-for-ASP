@@ -1,0 +1,80 @@
+{
+  "key": {
+    "model": "qwen2.5-coder:7b-instruct-q4_K_M",
+    "messages": [
+      {
+        "role": "system",
+        "content": "I'm working on simplifying ground, propositional Answer Set Programs\n(clingo syntax) and could use your help.\n\nQuick background on how we abstract a program. We pick a set A of atoms\nand leave them out:\n  - rules whose head is in A are dropped,\n  - constraints that mention any atom of A are dropped,\n  - in every other rule we just strip the A atoms from the body, and the head\n    turns into a free choice {head}.\nThe catch is that the smaller program can end up with answer sets the original\nnever had. We call those \"spurious\" answer sets. What I'm after is an abstraction that\ndrops as many atoms as possible while adding few or, ideally, no spurious answer sets.\n\nCould you rank all the atoms for me? Put first the ones I can leave out with the\nleast loss of precision, and last the ones the program really depends on."
+      },
+      {
+        "role": "user",
+        "content": "Here's the program:\np :- not q.\nq :- not p.\nr :- not s.\ns :- not r.\nx :- p, r.\ny :- q.\nz :- s, not x.\n\nIt has 7 atoms: p, q, r, s, x, y, z\n\nPlease reply with JSON {\"ranking\": [...]} that lists every atom exactly once, starting with the one that's safest to leave out."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"ranking\": [\"y\", \"q\", \"p\", \"z\", \"s\", \"r\", \"x\"]}"
+      },
+      {
+        "role": "user",
+        "content": "Here's the program:\np :- not q.\nq :- not p.\na :- p.\nb :- q.\n :- b.\n\nIt has 4 atoms: a, b, p, q\n\nPlease reply with JSON {\"ranking\": [...]} that lists every atom exactly once, starting with the one that's safest to leave out."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"ranking\": [\"a\", \"p\", \"q\", \"b\"]}"
+      },
+      {
+        "role": "user",
+        "content": "Here's the program:\nt1s1 :- not t1s2, not t1s3.\nt1s2 :- not t1s1, not t1s3.\nt1s3 :- not t1s1, not t1s2.\nt2s1 :- not t2s2, not t2s3.\nt2s2 :- not t2s1, not t2s3.\nt2s3 :- not t2s1, not t2s2.\nt3s1 :- not t3s2, not t3s3.\nt3s2 :- not t3s1, not t3s3.\nt3s3 :- not t3s1, not t3s2.\nt4s1 :- not t4s2, not t4s3.\nt4s2 :- not t4s1, not t4s3.\nt4s3 :- not t4s1, not t4s2.\nt5s1 :- not t5s2, not t5s3.\nt5s2 :- not t5s1, not t5s3.\nt5s3 :- not t5s1, not t5s2.\nt6s1 :- not t6s2, not t6s3.\nt6s2 :- not t6s1, not t6s3.\nt6s3 :- not t6s1, not t6s2.\n :- t1s1, t2s1.\n :- t1s2, t2s2.\n :- t1s3, t2s3.\n :- t2s1, t3s1.\n :- t2s2, t3s2.\n :- t2s3, t3s3.\n :- t3s1, t4s1.\n :- t3s2, t4s2.\n :- t3s3, t4s3.\n :- t4s1, t5s1.\n :- t4s2, t5s2.\n :- t4s3, t5s3.\n :- t5s1, t6s1.\n :- t5s2, t6s2.\n :- t5s3, t6s3.\n :- t1s2, t6s1.\n :- t1s3, t6s1.\n :- t1s3, t6s2.\nlate1 :- t1s3.\nlate2 :- t2s3.\nlate3 :- t3s3.\nlate4 :- t4s3.\nlate5 :- t5s3.\nlate6 :- t6s3.\n\nIt has 24 atoms: late1, late2, late3, late4, late5, late6, t1s1, t1s2, t1s3, t2s1, t2s2, t2s3, t3s1, t3s2, t3s3, t4s1, t4s2, t4s3, t5s1, t5s2, t5s3, t6s1, t6s2, t6s3\n\nPlease reply with JSON {\"ranking\": [...]} that lists every atom exactly once, starting with the one that's safest to leave out."
+      }
+    ],
+    "schema": {
+      "type": "object",
+      "properties": {
+        "ranking": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "ranking"
+      ]
+    },
+    "temperature": 0.7,
+    "seed": 2
+  },
+  "data": {
+    "ranking": [
+      "late6",
+      "late5",
+      "late4",
+      "late3",
+      "late2",
+      "late1",
+      "t6s3",
+      "t5s3",
+      "t4s3",
+      "t3s3",
+      "t2s3",
+      "t1s3",
+      "t6s2",
+      "t5s2",
+      "t4s2",
+      "t3s2",
+      "t2s2",
+      "t1s2",
+      "t6s1",
+      "t5s1",
+      "t4s1",
+      "t3s1",
+      "t2s1",
+      "t1s1"
+    ]
+  },
+  "stats": {
+    "prompt_tokens": 1117,
+    "completion_tokens": 136,
+    "total_s": 7.366129458
+  }
+}
